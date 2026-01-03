@@ -1,3 +1,5 @@
+"use client";
+"use client";
 import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
 import { cva, type VariantProps } from "class-variance-authority"
@@ -40,16 +42,24 @@ export interface ButtonProps
   asChild?: boolean
 }
 
+
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, asChild = false, ...props }, ref) => {
-    const Comp = asChild ? Slot : "button"
+    // Use framer-motion for subtle microinteractions when not rendered as a child
+    const { motion, useReducedMotion } = require("framer-motion");
+    const reduce = useReducedMotion();
+    const Comp: any = asChild ? Slot : motion.button;
+
     return (
       <Comp
         className={cn(buttonVariants({ variant, size, className }))}
         ref={ref}
+        whileHover={reduce ? undefined : { y: -1 }}
+        whileTap={reduce ? undefined : { scale: 0.98 }}
+        transition={{ type: "spring", stiffness: 400, damping: 28 }}
         {...props}
       />
-    )
+    );
   }
 )
 Button.displayName = "Button"

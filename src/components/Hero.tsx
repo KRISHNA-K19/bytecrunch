@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { Reveal } from "@/lib/motion";
 
 export default function Hero() {
   return (
@@ -10,32 +11,36 @@ export default function Hero() {
 
       <div className="mx-auto max-w-7xl px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
-          <div>
-            <h1 className="text-4xl sm:text-5xl font-extrabold leading-tight">ByteCrunch — Data Engineering, Simplified</h1>
-            <p className="mt-6 text-lg text-slate-600">We build scalable data platforms, analytics pipelines, and AI-ready infrastructure to turn raw data into business outcomes. Trusted by enterprises for resilient, production-grade data systems.</p>
+          <Reveal>
+            <div>
+              <h1 className="text-4xl sm:text-5xl font-extrabold leading-tight">ByteCrunch — Data Engineering, Simplified</h1>
+              <p className="mt-6 text-lg text-slate-600">We build scalable data platforms, analytics pipelines, and AI-ready infrastructure to turn raw data into business outcomes. Trusted by enterprises for resilient, production-grade data systems.</p>
 
-            <div className="mt-8 flex gap-4">
-              <Link href="/services"><Button>Explore Services</Button></Link>
-              <Link href="/contact"><Button variant="ghost">Get in touch</Button></Link>
+              <div className="mt-8 flex gap-4">
+                <Link href="/services"><Button>Explore Services</Button></Link>
+                <Link href="/contact"><Button variant="ghost">Get in touch</Button></Link>
+              </div>
+
+              <div className="mt-8 text-sm text-slate-500">
+                <strong>CEO:</strong> Krishnamoorthy K &nbsp;•&nbsp; <strong>Co-founder:</strong> Arvind M &nbsp;•&nbsp; <strong>Investor:</strong> Ranjith Kumar M
+              </div>
             </div>
+          </Reveal>
 
-            <div className="mt-8 text-sm text-slate-500">
-              <strong>CEO:</strong> Krishnamoorthy K &nbsp;•&nbsp; <strong>Co-founder:</strong> Arvind M &nbsp;•&nbsp; <strong>Investor:</strong> Ranjith Kumar M
+          <Reveal delay={0.06}>
+            <div>
+              <div className="rounded-2xl bg-white shadow-lg p-6">
+                <h3 className="text-lg font-semibold">Our Approach</h3>
+                <p className="mt-3 text-slate-600">We combine domain expertise, modern data engineering, and observability to deliver reliable pipelines and fast time-to-insight.</p>
+
+                <ul className="mt-5 space-y-3 text-sm text-slate-600">
+                  <li>Streamlined data ingestion & ETL</li>
+                  <li>Automated monitoring and alerting</li>
+                  <li>ML-ready feature stores and model ops</li>
+                </ul>
+              </div>
             </div>
-          </div>
-
-          <div>
-            <div className="rounded-2xl bg-white shadow-lg p-6">
-              <h3 className="text-lg font-semibold">Our Approach</h3>
-              <p className="mt-3 text-slate-600">We combine domain expertise, modern data engineering, and observability to deliver reliable pipelines and fast time-to-insight.</p>
-
-              <ul className="mt-5 space-y-3 text-sm text-slate-600">
-                <li>Streamlined data ingestion & ETL</li>
-                <li>Automated monitoring and alerting</li>
-                <li>ML-ready feature stores and model ops</li>
-              </ul>
-            </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

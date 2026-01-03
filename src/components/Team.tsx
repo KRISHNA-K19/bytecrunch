@@ -1,4 +1,5 @@
 import Avatar from "./Avatar";
+import { Reveal } from "@/lib/motion";
 
 export default function Team(){
   const members = [
@@ -15,15 +16,17 @@ export default function Team(){
         <p className="mt-2 text-slate-600">Experienced team focused on building and scaling data products.</p>
 
         <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
-          {members.map(m => (
-            <div key={m.name} className="rounded-lg bg-white p-6 shadow-sm flex items-center gap-4">
-              <Avatar name={m.name} size="md" />
+          {members.map((m, i) => (
+            <Reveal key={m.name} delay={i * 0.06}>
+              <div className="rounded-lg bg-white p-6 shadow-sm flex items-center gap-4">
+                <Avatar name={m.name} size="md" />
 
-              <div>
-                <div className="font-semibold">{m.name}</div>
-                <div className="mt-1 text-sm text-slate-500">{m.title}</div>
+                <div>
+                  <div className="font-semibold">{m.name}</div>
+                  <div className="mt-1 text-sm text-slate-500">{m.title}</div>
+                </div>
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>

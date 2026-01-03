@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Logo from "./Logo";
 import { Button } from "@/components/ui/button";
+import { Reveal } from "@/lib/motion";
 
 export default function Header() {
   return (
@@ -13,14 +14,16 @@ export default function Header() {
         </Link>
 
         <div className="hidden md:flex items-center gap-6">
-          <nav className="flex gap-6 items-center">
-            <Link href="/about" className="text-sm font-medium text-slate-700 hover:text-slate-900">About</Link>
-            <Link href="/services" className="text-sm font-medium text-slate-700 hover:text-slate-900">Services</Link>
-            <Link href="/contact" className="text-sm font-medium text-slate-700 hover:text-slate-900">Contact</Link>
-            <a className="text-sm" href="https://bitscrunch.com/" target="_blank" rel="noreferrer">Original</a>
-          </nav>
+          <Reveal>
+            <nav className="flex gap-6 items-center">
+              <Link href="/about" className="text-sm font-medium text-slate-700 hover:text-slate-900">About</Link>
+              <Link href="/services" className="text-sm font-medium text-slate-700 hover:text-slate-900">Services</Link>
+              <Link href="/contact" className="text-sm font-medium text-slate-700 hover:text-slate-900">Contact</Link>
+              <a className="text-sm" href="https://bitscrunch.com/" target="_blank" rel="noreferrer">Original</a>
+            </nav>
 
-          <Link href="/contact"><Button>Get in touch</Button></Link>
+            <Link href="/contact"><Button>Get in touch</Button></Link>
+          </Reveal>
         </div>
 
         <div className="md:hidden">
