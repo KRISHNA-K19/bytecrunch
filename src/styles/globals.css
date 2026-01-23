@@ -87,3 +87,47 @@ a {
     @apply bg-background text-foreground;
   }
 }
+
+/* Glossy sheen utilities */
+.gloss {
+  position: relative;
+  overflow: hidden;
+}
+.gloss::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -70%;
+  width: 40%;
+  height: 220%;
+  transform: rotate(25deg) translateX(-120%);
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.7) 50%, rgba(255,255,255,0) 100%);
+  opacity: 0;
+  transition: opacity 300ms ease, transform 900ms cubic-bezier(.22,.8,.2,1);
+  pointer-events: none;
+}
+.gloss:hover::after,
+.gloss.gloss-active::after {
+  opacity: 0.85;
+  transform: rotate(25deg) translateX(120%);
+}
+
+/* Button specific slight sheen */
+.gloss-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03) 40%, rgba(255,255,255,0));
+  mix-blend-mode: overlay;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gloss::after,
+  .gloss-btn::after {
+    transition: none !important;
+    animation: none !important;
+    opacity: 0.6;
+    transform: none;
+  }
+}

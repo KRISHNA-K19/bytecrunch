@@ -22,13 +22,13 @@ export default function Header() {
               <a className="text-sm" href="https://bitscrunch.com/" target="_blank" rel="noreferrer">Original</a>
             </nav>
 
-            <Link href="/contact"><Button>Get in touch</Button></Link>
+            <Link href="/contact"><Button className="gloss-btn">Get in touch</Button></Link>
           </Reveal>
         </div>
 
         <div className="md:hidden">
           <Link href="/contact">
-            <Button>Contact</Button>
+            <Button className="gloss-btn">Contact</Button>
           </Link>
         </div>
       </div>
