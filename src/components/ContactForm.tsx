@@ -37,27 +37,72 @@ export default function ContactForm() {
 
   return (
     <Reveal>
-      <div className="rounded-lg border p-6 bg-white shadow-sm">
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-slate-700">Name</label>
-            <input {...register("name")} required className="mt-1 block w-full rounded-md border px-3 py-2" />
-          </div>
+      <div className="group relative">
+        <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-500 rounded-2xl opacity-0 group-hover:opacity-20 blur transition duration-500 -z-10"></div>
+        <div className="bg-gradient-to-br from-white/5 to-slate-800/40 backdrop-blur-xl border border-white/10 hover:border-blue-400/50 rounded-2xl p-8 transition-all duration-300">
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+            {/* Name Field */}
+            <div className="group/field">
+              <label className="block text-sm font-semibold text-white mb-3 group-focus-within/field:text-blue-300 transition-colors">Full Name</label>
+              <input 
+                {...register("name")} 
+                required 
+                placeholder="Your name"
+                className="w-full px-5 py-3 bg-slate-50/5 border-2 border-slate-600/30 rounded-xl focus:bg-slate-50/10 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all duration-300 text-white placeholder-slate-500" 
+              />
+            </div>
 
-          <div>
-            <label className="block text-sm font-medium text-slate-700">Email</label>
-            <input {...register("email")} type="email" required className="mt-1 block w-full rounded-md border px-3 py-2" />
-          </div>
+            {/* Email Field */}
+            <div className="group/field">
+              <label className="block text-sm font-semibold text-white mb-3 group-focus-within/field:text-blue-300 transition-colors">Email Address</label>
+              <input 
+                {...register("email")} 
+                type="email" 
+                required 
+                placeholder="you@example.com"
+                className="w-full px-5 py-3 bg-slate-50/5 border-2 border-slate-600/30 rounded-xl focus:bg-slate-50/10 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all duration-300 text-white placeholder-slate-500" 
+              />
+            </div>
 
-          <div>
-            <label className="block text-sm font-medium text-slate-700">Message</label>
-            <textarea {...register("message")} required rows={4} className="mt-1 block w-full rounded-md border px-3 py-2 resize-y" />
-          </div>
+            {/* Message Field */}
+            <div className="group/field">
+              <label className="block text-sm font-semibold text-white mb-3 group-focus-within/field:text-blue-300 transition-colors">Message</label>
+              <textarea 
+                {...register("message")} 
+                required 
+                rows={5} 
+                placeholder="Tell us about your project..."
+                className="w-full px-5 py-3 bg-slate-50/5 border-2 border-slate-600/30 rounded-xl focus:bg-slate-50/10 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all duration-300 text-white placeholder-slate-500 resize-none" 
+              />
+            </div>
 
-          <div className="flex items-center justify-between">
-            <Button type="submit">{status === "sending" ? "Sending…" : "Send message"}</Button>
-          </div>
-        </form>
+            {/* Submit Button */}
+            <button
+              type="submit"
+              disabled={status === "sending" || status === "sent"}
+              className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 disabled:from-slate-400 disabled:to-slate-400 text-white font-bold py-3 rounded-xl transition-all duration-300 transform hover:scale-105 active:scale-95 relative overflow-hidden group"
+            >
+              <span className="relative z-10 flex items-center justify-center gap-2">
+                {status === "sending" ? (
+                  <>
+                    <span className="inline-block animate-spin">⏳</span>
+                    Sending...
+                  </>
+                ) : status === "sent" ? (
+                  <>
+                    <span>✓</span>
+                    Message Sent!
+                  </>
+                ) : (
+                  <>
+                    <span>Send Message</span>
+                    <span className="group-hover:translate-x-1 transition-transform">→</span>
+                  </>
+                )}
+              </span>
+            </button>
+          </form>
+        </div>
       </div>
     </Reveal>
   );

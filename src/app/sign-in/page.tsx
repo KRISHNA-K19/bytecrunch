@@ -34,9 +34,10 @@ export default function SignInPage() {
       }
 
       setSuccess(true);
+      // Wait for cookies to be set before redirecting
       setTimeout(() => {
-        router.push("/dashboard");
-      }, 500);
+        window.location.href = "/dashboard";
+      }, 1000);
     } catch (err) {
       setError("An error occurred. Please try again.");
     } finally {

@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Button } from "@/components/ui/button";
 
 interface User {
   email?: string;
@@ -38,7 +37,10 @@ export default function DashboardPage() {
     setSigningOut(true);
     try {
       await fetch("/api/auth/sign-out", { method: "POST" });
-      router.push("/sign-in");
+      // Clear session and redirect
+      setTimeout(() => {
+        window.location.href = "/sign-in";
+      }, 500);
     } catch {
       console.error("Sign out error");
       setSigningOut(false);
