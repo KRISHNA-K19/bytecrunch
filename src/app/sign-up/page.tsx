@@ -39,7 +39,15 @@ export default function SignUpPage() {
         body: JSON.stringify({ email, password }),
       });
 
-      const data = await res.json();
+      let data;
+      try {
+        data = await res.json();
+      } catch {
+        console.error("Invalid JSON response from server");
+        setError("Server error: Invalid response. Please try again.");
+        setLoading(false);
+        return;
+      }
 
       if (!res.ok) {
         const errorMessage = data.error || data.message || "Sign-up failed";

@@ -3,31 +3,38 @@ import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 
 export async function POST(req: Request) {
-  const { email, password } = await req.json();
-
-  const cookieStore = cookies();
-  const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-    {
-      cookies: {
-        getAll() {
-          return cookieStore.getAll();
-        },
-        setAll(cookiesToSet) {
-          try {
-            cookiesToSet.forEach(({ name, value, options }) => {
-              cookieStore.set(name, value, options);
-            });
-          } catch {
-            // Handle cookie errors
-          }
-        },
-      },
-    }
-  );
-
   try {
+    const { email, password } = await req.json();
+
+    if (!email || !password) {
+      return NextResponse.json(
+        { error: "Email and password are required" },
+        { status: 400 }
+      );
+    }
+
+    const cookieStore = cookies();
+    const supabase = createServerClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+      {
+        cookies: {
+          getAll() {
+            return cookieStore.getAll();
+          },
+          setAll(cookiesToSet) {
+            try {
+              cookiesToSet.forEach(({ name, value, options }) => {
+                cookieStore.set(name, value, options);
+              });
+            } catch {
+              // Handle cookie errors
+            }
+          },
+        },
+      }
+    );
+
     const { data, error } = await supabase.auth.signInWithPassword({
       email,
       password,
@@ -41,8 +48,9 @@ export async function POST(req: Request) {
     return NextResponse.json({ user: data.user }, { status: 200 });
   } catch (error) {
     console.error("Sign-in error:", error);
+    const message = error instanceof Error ? error.message : "An error occurred during sign-in";
     return NextResponse.json(
-      { error: "An error occurred during sign-in" },
+      { error: message },
       { status: 500 }
     );
   }

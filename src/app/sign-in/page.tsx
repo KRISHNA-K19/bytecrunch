@@ -15,6 +15,13 @@ export default function SignInPage() {
 
   const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
+    
+    // Validate inputs
+    if (!email || !password) {
+      setError("Please fill in all fields");
+      return;
+    }
+
     setLoading(true);
     setError("");
     setSuccess(false);
@@ -39,7 +46,8 @@ export default function SignInPage() {
         window.location.href = "/dashboard";
       }, 1000);
     } catch (err) {
-      setError("An error occurred. Please try again.");
+      console.error("Sign-in error:", err);
+      setError(err instanceof Error ? err.message : "An error occurred. Please try again.");
     } finally {
       setLoading(false);
     }
