@@ -34,11 +34,13 @@ export async function POST(req: Request) {
     });
 
     if (error) {
+      console.error("Supabase sign-in error:", error);
       return NextResponse.json({ error: error.message }, { status: 400 });
     }
 
     return NextResponse.json({ user: data.user }, { status: 200 });
   } catch (error) {
+    console.error("Sign-in error:", error);
     return NextResponse.json(
       { error: "An error occurred during sign-in" },
       { status: 500 }

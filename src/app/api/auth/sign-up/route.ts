@@ -31,14 +31,30 @@ export async function POST(req: Request) {
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
+      options: {
+        emailRedirectTo: `${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/auth/callback`,
+      },
     });
 
     if (error) {
+      console.error("Supabase sign-up error:", error);
       return NextResponse.json({ error: error.message }, { status: 400 });
+    }
+
+    // Check if user needs email confirmation
+    if (data.user?.identities?.length === 0) {
+      return NextResponse.json(
+        { 
+          user: data.user,
+          message: "Check your email to confirm your account"
+        },
+        { status: 200 }
+      );
     }
 
     return NextResponse.json({ user: data.user }, { status: 200 });
   } catch (error) {
+    console.error("Sign-up error:", error);
     return NextResponse.json(
       { error: "An error occurred during sign-up" },
       { status: 500 }

@@ -12,9 +12,22 @@ export default function SignUpPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
+  const [requiresConfirmation, setRequiresConfirmation] = useState(false);
 
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
+    
+    // Validate inputs
+    if (!email || !password) {
+      setError("Please fill in all fields");
+      return;
+    }
+
+    if (password.length < 6) {
+      setError("Password must be at least 6 characters");
+      return;
+    }
+
     setLoading(true);
     setError("");
     setSuccess(false);
@@ -29,7 +42,16 @@ export default function SignUpPage() {
       const data = await res.json();
 
       if (!res.ok) {
-        setError(data.error || "Sign-up failed");
+        const errorMessage = data.error || data.message || "Sign-up failed";
+        console.error("API Error:", errorMessage, data);
+        setError(errorMessage);
+        return;
+      }
+
+      // Check if email confirmation is required
+      if (data.message && data.message.includes("Check your email")) {
+        setSuccess(true);
+        setRequiresConfirmation(true);
         return;
       }
 
@@ -39,7 +61,8 @@ export default function SignUpPage() {
         window.location.href = "/dashboard";
       }, 1000);
     } catch (err) {
-      setError("An error occurred. Please try again.");
+      console.error("Sign-up error:", err);
+      setError(err instanceof Error ? err.message : "An error occurred. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -80,7 +103,11 @@ export default function SignUpPage() {
             {/* Success state */}
             {success && (
               <div className="bg-green-50/80 border-l-4 border-green-500 text-green-700 px-5 py-4 rounded-lg mb-6 animate-in slide-in-from-top fade-in duration-300">
-                <p className="font-medium">✓ Account created! Redirecting...</p>
+                <p className="font-medium">
+                  {requiresConfirmation 
+                    ? "✓ Account created! Check your email to confirm your account." 
+                    : "✓ Account created! Redirecting..."}
+                </p>
               </div>
             )}
 
